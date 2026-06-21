@@ -2,6 +2,7 @@
 import React, { useState } from "react";
 
 export default function RequestQuote() {
+  const whatsappNumber = "2349035310175";
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
@@ -17,11 +18,21 @@ export default function RequestQuote() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+
+    const whatsappMessage = encodeURIComponent(
+      `Hello, I would like to request a quote.\n\nName: ${formData.name}\nPhone: ${formData.phone}\nEmail: ${formData.email}\nSubject: ${formData.subject || "Not provided"}\nMessage: ${formData.message}`,
+    );
+
+    window.open(
+      `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`,
+      "_blank",
+      "noopener,noreferrer",
+    );
   };
 
   return (
     <section className="bg-[#F4F7F6] py-20 sm:py-28 w-full overflow-hidden">
-      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-350 mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16 sm:mb-24 flex flex-col items-center">
           <h2 className="text-4xl sm:text-5xl font-bold tracking-tight text-slate-950">
             Request a Quote
@@ -95,7 +106,7 @@ export default function RequestQuote() {
                   </svg>
                 </div>
                 <span className="text-sm sm:text-base font-bold text-slate-900 tracking-tight">
-                  0 800 555 44 33
+                  0903 531 0175
                 </span>
               </div>
             </div>
